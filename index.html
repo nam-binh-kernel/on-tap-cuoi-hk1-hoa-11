@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ôn tập cuối hk1 hoá 11</title>
+  <meta name="description" content="Trang ôn tập cuối HK1 Hóa học 11 với giao diện Glassmorphism hiện đại, chế độ từng câu một, tự động chuyển câu, xáo trộn đáp án, bản đồ câu hỏi, chấm điểm chi tiết và luyện lại câu sai.">
+  <meta property="og:title" content="ôn tập cuối hk1 hoá 11">
+  <meta property="og:description" content="128 câu hỏi đề cương cuối kì I Hóa học 11: Trắc nghiệm, Đúng/Sai, Trả lời ngắn và Tự luận.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230d9488'/%3E%3Cstop offset='1' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M25 14h14M28 14v12L17 46a4 4 0 0 0 3.5 6h23A4 4 0 0 0 47 46L36 26V14' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 39h20' stroke='white' stroke-width='3' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Subtle ambient light orbs behind glass panels -->
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Glass Header -->
+    <header class="glass header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6"></path>
+            <path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path>
+            <path d="M7.5 15h9"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 id="site-title">ôn tập cuối hk1 hoá 11</h1>
+          <p class="subtitle">Đề cương cuối kì I · Hóa học 11 (2026–2027)</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Chuyển giao diện sáng/tối" title="Chuyển sáng / tối">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Section Tabs -->
+    <nav class="glass tabs-bar" id="tabs" aria-label="Phần đề cương"></nav>
+
+    <!-- Progress & Controls Strip -->
+    <section class="glass controls-bar" aria-label="Tiến độ và tùy chọn">
+      <div class="progress-row">
+        <div class="progress-info">
+          <span id="stat-label" class="stat-label">Đã làm 0/104 câu</span>
+          <div class="stat-pills" id="stat-pills"></div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="toggles-row">
+        <div class="controls-left">
+          <div class="select-wrap" id="topic-wrap">
+            <select id="topic-select" aria-label="Lọc theo chủ đề"></select>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </div>
+
+          <button type="button" id="shuffle-questions-btn" class="chip-btn" title="Đảo thứ tự câu hỏi trong phần này">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5"></path>
+              <path d="M4 20 21 3"></path>
+              <path d="M21 16v5h-5"></path>
+              <path d="M15 15l6 6"></path>
+              <path d="M4 4l5 5"></path>
+            </svg>
+            <span>Xáo trộn câu hỏi</span>
+          </button>
+
+          <button type="button" id="retry-wrong-banner-btn" class="chip-btn chip-danger" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span id="retry-wrong-label">Làm lại câu sai</span>
+          </button>
+        </div>
+
+        <div class="controls-right">
+          <label class="switch-control" for="shuffle-answers-toggle" title="Tự động xáo trộn thứ tự các lựa chọn A, B, C, D">
+            <input type="checkbox" id="shuffle-answers-toggle" checked>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-text">Xáo trộn đáp án</span>
+          </label>
+
+          <label class="switch-control" for="auto-advance-toggle" title="Tự động sang câu tiếp theo sau ~1 giây khi trả lời xong">
+            <input type="checkbox" id="auto-advance-toggle" checked>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-text">Tự chuyển câu</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Retry Mode Banner -->
+    <div class="glass mode-banner" id="mode-banner" hidden>
+      <div class="mode-banner-text">
+        <strong id="mode-banner-title">Chế độ luyện lại câu sai</strong>
+        <span id="mode-banner-sub">Tập trung xử lý những câu bạn vừa làm sai.</span>
+      </div>
+      <button type="button" id="exit-retry-btn" class="btn btn-secondary btn-sm">Quay lại toàn bộ</button>
+    </div>
+
+    <!-- Main Workspace: Question Stage + Collapsible Question Map -->
+    <main class="workspace" id="workspace">
+      <!-- Single-question View -->
+      <section class="quiz-stage" id="quiz-stage" aria-live="polite">
+        <article class="glass question-card" id="question-card">
+          <div class="card-meta">
+            <div class="meta-badges">
+              <span class="badge badge-index" id="q-index-badge">Câu 1 / 104</span>
+              <span class="badge badge-topic" id="q-topic-badge" hidden></span>
+              <span class="badge badge-orig" id="q-orig-badge" hidden></span>
+            </div>
+            <div class="meta-actions">
+              <button type="button" id="toggle-map-mobile" class="chip-btn chip-compact" aria-expanded="false" aria-controls="map-panel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+                <span>Bản đồ</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="question-body" id="question-body">
+            <h2 class="question-text" id="question-text"></h2>
+            <div class="options-area" id="options-area"></div>
+            <div class="feedback-area" id="feedback-area" hidden></div>
+          </div>
+
+          <div class="auto-progress" id="auto-progress" hidden>
+            <div class="auto-progress-bar" id="auto-progress-bar"></div>
+          </div>
+
+          <footer class="card-nav">
+            <button type="button" id="prev-btn" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+              <span>Câu trước</span>
+            </button>
+
+            <div class="nav-center">
+              <button type="button" id="submit-btn" class="btn btn-primary">
+                <span>Nộp bài</span>
+              </button>
+            </div>
+
+            <button type="button" id="next-btn" class="btn btn-secondary">
+              <span>Câu tiếp</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+          </footer>
+        </article>
+
+        <p class="keyboard-hint">
+          Phím tắt: <kbd>A</kbd>–<kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án · <kbd>←</kbd> <kbd>→</kbd> chuyển câu
+        </p>
+      </section>
+
+      <!-- Results & Review View -->
+      <section class="glass results-card" id="results-card" hidden aria-live="polite">
+        <div class="results-header">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="score-ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="score-ring-fill" id="score-ring-fill" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="score-ring-text">
+              <strong id="score-ten">0.0</strong>
+              <span>/ 10 điểm</span>
+            </div>
+          </div>
+
+          <div class="results-summary">
+            <h2 id="results-title">Kết quả làm bài</h2>
+            <p id="results-subtitle" class="results-subtitle"></p>
+            <div class="summary-grid" id="summary-grid"></div>
+          </div>
+        </div>
+
+        <div class="topic-breakdown" id="topic-breakdown" hidden>
+          <h3>Phân tích theo chủ đề</h3>
+          <div class="topic-bars" id="topic-bars"></div>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" id="res-retry-wrong-btn" class="btn btn-danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span id="res-retry-wrong-label">Làm lại câu sai</span>
+          </button>
+          <button type="button" id="res-review-btn" class="btn btn-secondary">Xem lại bài làm</button>
+          <button type="button" id="res-reset-btn" class="btn btn-secondary">Làm lại từ đầu</button>
+        </div>
+
+        <div class="wrong-review" id="wrong-review" hidden>
+          <h3>Danh sách câu chưa đúng</h3>
+          <div class="wrong-list" id="wrong-list"></div>
+        </div>
+      </section>
+
+      <!-- Collapsible Question Map Sidebar / Drawer -->
+      <aside class="glass map-panel" id="map-panel" aria-label="Bản đồ câu hỏi">
+        <div class="map-header">
+          <div>
+            <h3>Bản đồ câu hỏi</h3>
+            <p class="map-sub" id="map-sub">0/104 đã làm</p>
+          </div>
+          <button type="button" id="map-collapse-btn" class="icon-btn icon-btn-sm" aria-label="Thu gọn hoặc mở rộng bản đồ câu hỏi" aria-expanded="true" title="Thu gọn / Mở rộng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m18 15-6-6-6 6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="map-body" id="map-body">
+          <div class="map-legend">
+            <span><i class="dot dot-ok"></i>Đúng</span>
+            <span><i class="dot dot-no"></i>Sai</span>
+            <span><i class="dot dot-part"></i>Đang làm</span>
+            <span><i class="dot dot-todo"></i>Chưa làm</span>
+          </div>
+
+          <div class="map-grid" id="map-grid"></div>
+
+          <div class="map-footer">
+            <button type="button" id="reset-section-btn" class="btn btn-ghost btn-sm">Xóa kết quả phần này</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
